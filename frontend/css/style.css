@@ -1,15 +1,16 @@
 /* Main Styles */
 :root {
-    --primary-color: #667eea;
-    --secondary-color: #764ba2;
+    --primary-color: #c96936;
+    --secondary-color: #c05555;
     --danger-color: #f56565;
     --success-color: #48bb78;
     --warning-color: #ed8936;
     --dark-bg: #1a202c;
-    --light-bg: #f7fafc;
-    --text-color: #2d3748;
-    --text-light: #718096;
-    --border-color: #e2e8f0;
+    --light-bg: #363636;
+    --surface-color: #3a3a3a;
+    --text-color: #fcfcfc;
+    --text-light: #ffffff;
+    --border-color: #b0b0b0;
     --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
     --shadow-lg: 0 10px 25px rgba(0, 0, 0, 0.1);
     --radius: 8px;
@@ -29,7 +30,7 @@ html {
 body {
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     color: var(--text-color);
-    background-color: #ffffff;
+    background-color: var(--surface-color);
     line-height: 1.6;
 }
 
@@ -105,10 +106,10 @@ body {
 /* Hero Section */
 .hero {
     background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
-    color: white;
-    padding: 80px 20px;
+    color: rgb(255, 255, 255);
+    padding: 40px 20px;
     text-align: center;
-    min-height: 500px;
+    min-height: 50px;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -121,7 +122,7 @@ body {
 }
 
 .hero-content .highlight {
-    background: linear-gradient(135deg, #ffd89b, #19547b);
+    background: linear-gradient(135deg, #d9a373, #ffffff);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
@@ -152,7 +153,7 @@ body {
 }
 
 .btn-primary:hover {
-    background-color: #5568d3;
+    background-color: #8f4118;
     transform: translateY(-2px);
     box-shadow: var(--shadow-lg);
 }
@@ -198,7 +199,7 @@ body {
 }
 
 .article-card {
-    background: white;
+    background: var(--surface-color);
     border-radius: var(--radius);
     overflow: hidden;
     box-shadow: var(--shadow);
@@ -272,7 +273,7 @@ body {
 /* Categories Section */
 .categories-section {
     padding: 80px 20px;
-    background-color: white;
+    background-color: var(--surface-color);
 }
 
 .categories-grid {
@@ -373,7 +374,7 @@ textarea {
 }
 
 .sidebar {
-    background: white;
+    background: var(--surface-color);
     padding: 2rem;
     border-radius: var(--radius);
     box-shadow: var(--shadow);
@@ -410,11 +411,11 @@ textarea {
 .filter-select:focus {
     outline: none;
     border-color: var(--primary-color);
-    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+    box-shadow: 0 0 0 3px rgba(181, 84, 31, 0.15);
 }
 
 .articles-main {
-    background: white;
+    background: var(--surface-color);
     padding: 2rem;
     border-radius: var(--radius);
     box-shadow: var(--shadow);
@@ -506,16 +507,16 @@ textarea {
     margin-bottom: 1rem;
     border: 1px solid var(--border-color);
     border-radius: var(--radius);
-    background: #fafafa;
+    background: #3a3a3a;
     box-shadow: var(--shadow);
     max-width: 220px;
 }
 
 .doctor-avatar-wrap {
-    width: 32px;
-    height: 32px;
-    min-width: 32px;
-    min-height: 32px;
+    width: 80px;
+    height: 80px;
+    min-width: 80px;
+    min-height: 80px;
     border-radius: 50%;
     overflow: hidden;
     flex-shrink: 0;
@@ -633,7 +634,7 @@ textarea {
 .pagination a {
     padding: 0.5rem 1rem;
     border: 1px solid var(--border-color);
-    background: white;
+    background: var(--surface-color);
     color: var(--primary-color);
     border-radius: var(--radius);
     cursor: pointer;
