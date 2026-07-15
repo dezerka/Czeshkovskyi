@@ -20,6 +20,3 @@
    - `http://localhost:8000`
    - Адмін: `http://localhost:8000/admin.html`
 
-Типові admin-дані:
-- логін: `admin`
-- пароль: `admin123`
