@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cheshkovsky Foundation</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="css/components.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="navbar-brand">
+                <a href="index.html" class="logo">Cheshkovsky foundation</a>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link">Головна</a></li>
+                <li><a href="articles.html" class="nav-link active">Статті чешковського</a></li>
+                <li><a href="index.html#categories" class="nav-link">Категорії</a></li>
+                <li><a href="admin.html" class="nav-link" id="admin-nav-link">Адмін</a></li>
+            </ul>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1>Усі статті чешковського</h1>
+            <p>Пошук та читання статей на цікаві вам теми</p>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <div class="container articles-page">
+        <!-- Sidebar with Filters -->
+        <aside class="sidebar">
+            <h3>Фільтри</h3>
+            
+            <!-- Search -->
+            <div class="filter-group">
+                <label for="search-input">🔍 Пошук:</label>
+                <input type="text" id="search-input" placeholder="Пошукайте статтю..." class="search-input">
+            </div>
+
+            <!-- Categories Filter -->
+            <div class="filter-group">
+                <label for="category-filter">📂 Категорія:</label>
+                <select id="category-filter" class="filter-select">
+                    <option value="">Усі категорії</option>
+                    <!-- Options will be populated by JavaScript -->
+                </select>
+            </div>
+
+            <!-- Clear Filters -->
+            <button id="clear-filters" class="btn btn-secondary btn-block">Очистити фільтри</button>
+        </aside>
+
+        <!-- Articles List -->
+        <main class="articles-main">
+            <!-- Loading State -->
+            <div id="loading" class="loading-spinner">
+                <div class="spinner"></div>
+                <p>Завантаження статей...</p>
+            </div>
+
+            <!-- Error State -->
+            <div id="error-message" class="error-message" style="display: none;">
+                <!-- Error message will be shown here -->
+            </div>
+
+            <!-- Articles Grid -->
+            <div id="articles-list" class="articles-grid">
+                <!-- Articles will be loaded here by JavaScript -->
+            </div>
+
+            <!-- Pagination -->
+            <div id="pagination" class="pagination">
+                <!-- Pagination controls will be added here -->
+            </div>
+
+            <!-- Empty State -->
+            <div id="empty-state" class="empty-state" style="display: none;">
+                <p>😔 Статей не знайдено. Спробуйте змінити фільтри.</p>
+            </div>
+        </main>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Cheshkovsky Foundation</h3>
+                    <p>Платформа для зберігання статей чешковського</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Навігація</h4>
+                    <ul>
+                        <li><a href="index.html">Головна</a></li>
+                        <li><a href="articles.html">Статті</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Cheshkovsky Foundation. Всі права захищені.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/api.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

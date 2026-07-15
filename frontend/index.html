@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cheshkovsky Foundation</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="css/components.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="navbar-brand">
+                <a href="index.html" class="logo">Cheshkovsky foundation</a>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link active">Головна</a></li>
+                <li><a href="articles.html" class="nav-link">Статті чешковського</a></li>
+                <li><a href="#categories" class="nav-link">Категорії</a></li>
+                <li><a href="#about" class="nav-link">Про нас</a></li>
+                <li><a href="admin.html" class="nav-link" id="admin-nav-link">Адмін</a></li>
+            </ul>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Ласкаво просимо до <span class="highlight">Статті чешковського</span></h1>
+            <p class="hero-subtitle">Займайтеся освітою з новітніми статтями на різні теми</p>
+            <a href="articles.html" class="btn btn-primary btn-lg">Почніть читання</a>
+        </div>
+    </section>
+
+    <!-- Featured Articles -->
+    <section class="featured-articles">
+        <div class="container">
+            <h2>Популярні статті</h2>
+            <div id="featured-list" class="articles-grid">
+                <!-- Articles will be loaded here by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Categories Section -->
+    <section id="categories" class="categories-section">
+        <div class="container">
+            <h2>Категорії</h2>
+            <div id="categories-list" class="categories-grid">
+                <!-- Categories will be loaded here by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Cheshkovsky Foundation.</h3>
+                    <p>Платформа для зберігання статей чешковського</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Навігація</h4>
+                    <ul>
+                        <li><a href="index.html">Головна</a></li>
+                        <li><a href="articles.html">Статті</a></li>
+                        <li><a href="#about">Про нас</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Контакти</h4>
+                    <p>Email: info@articlehub.com</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Cheshkovsky Foundation. Всі права захищені.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/api.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

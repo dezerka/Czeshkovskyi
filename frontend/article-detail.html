@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cheshkovsky Foundation</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="css/components.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="navbar-brand">
+                <a href="index.html" class="logo">Cheshkovsky foundation</a>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link">Головна</a></li>
+                <li><a href="articles.html" class="nav-link">Статті чешковського</a></li>
+                <li><a href="index.html#categories" class="nav-link">Категорії</a></li>
+                <li><a href="admin.html" class="nav-link" id="admin-nav-link">Адмін</a></li>
+            </ul>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Loading State -->
+    <div id="loading" class="loading-spinner" style="margin-top: 100px;">
+        <div class="spinner"></div>
+        <p>Завантаження статті...</p>
+    </div>
+
+    <!-- Article Content -->
+    <article id="article-content" class="article-detail" style="display: none;">
+        <div class="container">
+            <!-- Article Header -->
+            <header class="article-header">
+                <a href="articles.html" class="back-link">← Повернутися до статей</a>
+                <h1 id="article-title"></h1>
+                <div class="article-meta">
+                    <span class="author" id="article-author"></span>
+                    <span class="date" id="article-date"></span>
+                    <span class="category" id="article-category"></span>
+                </div>
+            </header>
+
+            <!-- Article Body -->
+            <div class="article-body" id="article-body">
+                <!-- Content will be loaded here -->
+            </div>
+
+            <!-- Article Footer -->
+            <footer class="article-footer">
+                <a href="articles.html" class="btn btn-primary">← Повернутися до статей</a>
+            </footer>
+        </div>
+    </article>
+
+    <!-- Error State -->
+    <div id="error-message" class="error-message" style="display: none; margin-top: 100px;">
+        <!-- Error message will be shown here -->
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer" style="margin-top: 100px;">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Cheshkovsky Foundation.</h3>
+                    <p>Платформа для зберігання статей чешковського</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Навігація</h4>
+                    <ul>
+                        <li><a href="index.html">Головна</a></li>
+                        <li><a href="articles.html">Статті</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Cheshkovsky Foundation. Всі права захищені.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/api.js"></script>
+    <script src="js/app.js"></script>
+    <script>
+        // Load article detail
+        document.addEventListener('DOMContentLoaded', loadArticleDetail);
+    </script>
+</body>
+</html>

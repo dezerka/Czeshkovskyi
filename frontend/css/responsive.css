@@ -1,0 +1,251 @@
+/* Responsive Design */
+
+/* Tablets (768px and up) */
+@media (max-width: 768px) {
+    .hero-content h1 {
+        font-size: 2rem;
+    }
+
+    .hero-subtitle {
+        font-size: 1rem;
+    }
+
+    .nav-menu {
+        display: none;
+        position: absolute;
+        top: 70px;
+        left: 0;
+        width: 100%;
+        flex-direction: column;
+        background-color: rgba(0, 0, 0, 0.9);
+        padding: 1rem 0;
+    }
+
+    .nav-menu.active {
+        display: flex;
+    }
+
+    .nav-link {
+        padding: 1rem;
+        border-radius: 0;
+    }
+
+    .hamburger {
+        display: flex;
+    }
+
+    .hamburger.active span:nth-child(1) {
+        transform: rotate(-45deg) translate(-5px, 6px);
+    }
+
+    .hamburger.active span:nth-child(2) {
+        opacity: 0;
+    }
+
+    .hamburger.active span:nth-child(3) {
+        transform: rotate(45deg) translate(-5px, -6px);
+    }
+
+    .articles-page {
+        grid-template-columns: 1fr;
+    }
+
+    .sidebar {
+        position: sticky;
+        top: 70px;
+    }
+
+    .featured-articles h2,
+    .categories-section h2 {
+        font-size: 1.5rem;
+    }
+
+    .article-detail h1 {
+        font-size: 1.8rem;
+    }
+
+    .page-header h1 {
+        font-size: 1.8rem;
+    }
+
+    .footer-content {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Mobile (480px and down) */
+@media (max-width: 480px) {
+    .container {
+        padding: 0 15px;
+    }
+
+    .hero {
+        padding: 40px 20px;
+        min-height: 350px;
+    }
+
+    .hero-content h1 {
+        font-size: 1.5rem;
+    }
+
+    .hero-subtitle {
+        font-size: 0.9rem;
+        margin-bottom: 1.5rem;
+    }
+
+    .articles-grid {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+
+    .categories-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .article-card-title {
+        font-size: 1.1rem;
+    }
+
+    .article-card-description {
+        -webkit-line-clamp: 2;
+    }
+
+    .btn-lg {
+        padding: 0.75rem 1.5rem;
+        font-size: 1rem;
+    }
+
+    .featured-articles,
+    .categories-section {
+        padding: 40px 20px;
+    }
+
+    .featured-articles h2,
+    .categories-section h2 {
+        font-size: 1.3rem;
+    }
+
+    .article-detail {
+        padding: 30px 15px;
+    }
+
+    .article-detail h1 {
+        font-size: 1.5rem;
+    }
+
+    .article-meta {
+        gap: 1rem;
+        font-size: 0.85rem;
+    }
+
+    .article-body {
+        font-size: 1rem;
+    }
+
+    .article-body h2 {
+        font-size: 1.3rem;
+    }
+
+    .article-body h3 {
+        font-size: 1.1rem;
+    }
+
+    .page-header {
+        padding: 40px 15px;
+    }
+
+    .page-header h1 {
+        font-size: 1.5rem;
+    }
+
+    .page-header p {
+        font-size: 0.9rem;
+    }
+
+    .articles-page {
+        padding: 20px 15px;
+    }
+
+    .sidebar {
+        padding: 1.5rem;
+    }
+
+    .articles-main {
+        padding: 1.5rem;
+    }
+
+    .pagination {
+        gap: 0.25rem;
+        flex-wrap: wrap;
+    }
+
+    .pagination button,
+    .pagination a {
+        padding: 0.4rem 0.8rem;
+        font-size: 0.9rem;
+    }
+
+    .footer {
+        padding: 2rem 15px 0.5rem;
+    }
+
+    .footer-content {
+        gap: 1rem;
+    }
+
+    .footer-section h3,
+    .footer-section h4 {
+        font-size: 1rem;
+        margin-bottom: 0.75rem;
+    }
+}
+
+/* Extra Large Screens (1200px and up) */
+@media (min-width: 1200px) {
+    .container {
+        max-width: 1200px;
+    }
+
+    .articles-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .categories-grid {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
+
+/* Landscape Mode */
+@media (max-height: 600px) and (orientation: landscape) {
+    .hero {
+        padding: 40px 20px;
+        min-height: auto;
+    }
+
+    .page-header {
+        padding: 40px 20px;
+    }
+}
+
+/* Print Styles */
+@media print {
+    .navbar,
+    .footer,
+    .sidebar,
+    .pagination,
+    .btn {
+        display: none;
+    }
+
+    .articles-page {
+        grid-template-columns: 1fr;
+    }
+
+    .article-detail {
+        padding: 0;
+    }
+
+    body {
+        background-color: white;
+    }
+}

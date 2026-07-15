@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Панель адміністратора</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="css/components.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <div class="navbar-brand">
+                <a href="index.html" class="logo">Cheshkovsky foundation</a>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link">Головна</a></li>
+                <li><a href="articles.html" class="nav-link">Статті</a></li>
+                <li><a href="admin.html" class="nav-link active" id="admin-nav-link">Адмін</a></li>
+            </ul>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container" style="padding: 40px 20px 80px;">
+        <div id="auth-section"></div>
+        <div id="editor-section" style="display:none;">
+            <h1>Редактор контенту</h1>
+            <p>Створюйте та редагуйте лікарів, об'єкти та шуточні статті прямо на сайті.</p>
+
+            <section class="card" style="margin-top: 1.5rem;">
+                <h2>Лікарі</h2>
+                <form id="doctor-form">
+                    <input type="hidden" id="doctor-edit-id">
+                    <div class="filter-group">
+                        <label for="doctor-name">Ім'я лікаря</label>
+                        <input type="text" id="doctor-name" required>
+                    </div>
+                    <div class="filter-group">
+                        <label for="doctor-desc">Опис лікаря</label>
+                        <textarea id="doctor-desc" rows="4"></textarea>
+                    </div>
+                    <div class="filter-group">
+                        <label for="doctor-photo">Фото</label>
+                        <input type="text" id="doctor-photo" placeholder="https://... або назва файлу">
+                    </div>
+                    <div class="flex gap-2">
+                        <button type="submit" class="btn btn-primary">Зберегти лікаря</button>
+                        <button type="button" id="reset-doctor-form" class="btn btn-secondary">Скасувати</button>
+                    </div>
+                </form>
+                <div id="admin-doctor-list" class="articles-grid" style="margin-top: 1rem;"></div>
+            </section>
+
+            <section class="card" style="margin-top: 1.5rem;">
+                <h2>Об'єкти</h2>
+                <form id="object-form">
+                    <input type="hidden" id="object-id">
+                    <div class="filter-group">
+                        <label for="object-name">Назва об'єкта</label>
+                        <input type="text" id="object-name" required>
+                    </div>
+                    <div class="filter-group">
+                        <label for="object-photo">Фото</label>
+                        <input type="text" id="object-photo" placeholder="https://... або назва файлу">
+                    </div>
+                    <div class="flex gap-2">
+                        <button type="submit" class="btn btn-primary">Зберегти об'єкт</button>
+                        <button type="button" id="reset-object-form" class="btn btn-secondary">Скасувати</button>
+                    </div>
+                </form>
+                <div id="admin-object-list" class="articles-grid" style="margin-top: 1rem;"></div>
+            </section>
+
+            <section class="card" style="margin-top: 1.5rem;">
+                <h2>Статті</h2>
+                <form id="article-form">
+                    <input type="hidden" id="article-id">
+                    <div class="filter-group">
+                        <label for="article-name">Назва статті</label>
+                        <input type="text" id="article-name" required>
+                    </div>
+                    <div class="filter-group">
+                        <label for="article-doctor-id">Лікар</label>
+                        <select id="article-doctor-id"></select>
+                    </div>
+                    <div class="filter-group">
+                        <label for="article-description">Короткий опис</label>
+                        <input type="text" id="article-description">
+                    </div>
+                    <div class="filter-group">
+                        <label for="author">Автор</label>
+                        <input type="text" id="author">
+                    </div>
+                    <div class="filter-group">
+                        <label for="category-id">Категорія</label>
+                        <select id="category-id"></select>
+                    </div>
+                    <div class="filter-group">
+                        <label for="markdown-text">Markdown текст</label>
+                        <textarea id="markdown-text" rows="12" required></textarea>
+                    </div>
+                    <div class="filter-group">
+                        <label for="is-published">
+                            <input type="checkbox" id="is-published" checked>
+                            Опублікувати одразу
+                        </label>
+                    </div>
+                    <div class="flex gap-2">
+                        <button type="submit" class="btn btn-primary">Зберегти статтю</button>
+                        <button type="button" id="reset-form" class="btn btn-secondary">Скасувати</button>
+                    </div>
+                </form>
+
+                <div class="divider"></div>
+                <h3>Існуючі статті</h3>
+                <div id="admin-article-list" class="articles-grid"></div>
+            </section>
+        </div>
+    </main>
+
+    <script src="js/api.js"></script>
+    <script src="js/admin.js"></script>
+</body>
+</html>
