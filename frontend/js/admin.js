@@ -24,6 +24,8 @@ function initAdminPage() {
             loadAdminObjects();
             loadAdminArticles();
             bindAdminForm();
+            bindAdminTabs();
+            switchAdminTab('articles');
         } else {
             authSection.innerHTML = `
                 <div class="card">
@@ -80,6 +82,32 @@ function bindAdminForm() {
     if (resetArticleButton) resetArticleButton.addEventListener('click', resetAdminForm);
     if (resetDoctorButton) resetDoctorButton.addEventListener('click', resetDoctorForm);
     if (resetObjectButton) resetObjectButton.addEventListener('click', resetObjectForm);
+}
+
+function bindAdminTabs() {
+    const tabButtons = document.querySelectorAll('[data-tab]');
+    tabButtons.forEach((button) => {
+        button.addEventListener('click', () => {
+            switchAdminTab(button.getAttribute('data-tab'));
+        });
+    });
+}
+
+function switchAdminTab(tabName) {
+    const panels = document.querySelectorAll('.admin-tab-panel');
+    const buttons = document.querySelectorAll('[data-tab]');
+
+    panels.forEach((panel) => {
+        panel.style.display = panel.id === `tab-${tabName}` ? 'block' : 'none';
+    });
+
+    buttons.forEach((button) => {
+        if (button.getAttribute('data-tab') === tabName) {
+            button.classList.add('active');
+        } else {
+            button.classList.remove('active');
+        }
+    });
 }
 
 async function loadAdminCategories() {
@@ -319,23 +347,19 @@ async function handleArticleSubmit(event) {
     event.preventDefault();
     const name = document.getElementById('article-name').value;
     const description = document.getElementById('article-description').value;
-    const author = document.getElementById('author').value;
     const markdownText = document.getElementById('markdown-text').value;
     const categoryId = document.getElementById('category-id').value;
     const doctorId = document.getElementById('article-doctor-id').value;
-    const isPublished = document.getElementById('is-published').checked ? 1 : 0;
 
     const payload = {
         name,
         title: name,
         description,
         desc: description,
-        author,
         markdown_text: markdownText,
         content: markdownText,
         doctor_id: doctorId ? Number(doctorId) : null,
         category_id: categoryId ? Number(categoryId) : null,
-        is_published: isPublished,
     };
 
     try {
@@ -371,14 +395,12 @@ function fillEditor(articleId) {
     document.getElementById('article-id').value = article.id;
     document.getElementById('article-name').value = article.name || article.title || '';
     document.getElementById('article-description').value = article.description || article.desc || '';
-    document.getElementById('author').value = article.author || '';
     document.getElementById('markdown-text').value = article.markdown_text || article.content || '';
     document.getElementById('category-id').value = article.category_id || '';
     const doctorSelect = document.getElementById('article-doctor-id');
     if (doctorSelect) {
         doctorSelect.value = article.doctor_id || article.doctor?.id || '';
     }
-    document.getElementById('is-published').checked = article.is_published === 1;
     window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
@@ -387,12 +409,10 @@ function resetAdminForm() {
     document.getElementById('article-id').value = '';
     document.getElementById('article-name').value = '';
     document.getElementById('article-description').value = '';
-    document.getElementById('author').value = '';
     document.getElementById('markdown-text').value = '';
     document.getElementById('category-id').value = '';
     const doctorSelect = document.getElementById('article-doctor-id');
     if (doctorSelect) doctorSelect.value = '';
-    document.getElementById('is-published').checked = true;
 }
 
 function escapeHtml(text) {

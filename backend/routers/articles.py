@@ -71,7 +71,9 @@ def create_article(request: Request, article: ArticleCreate, db: Session = Depen
     payload.setdefault("title", payload.get("name") or "Без назви")
     payload.setdefault("content", payload.get("markdown_text"))
     payload.setdefault("markdown_text", payload.get("content"))
-    payload.setdefault("description", payload.get("desc"))
+    if "description" not in payload and "desc" in payload:
+        payload["description"] = payload["desc"]
+    payload.pop("desc", None)
 
     db_article = ArticleModel(**payload)
     db.add(db_article)
@@ -104,6 +106,7 @@ def update_article(article_id: int, request: Request, article: ArticleUpdate, db
         update_data["markdown_text"] = update_data["content"]
     if "description" not in update_data and "desc" in update_data:
         update_data["description"] = update_data["desc"]
+    update_data.pop("desc", None)
 
     for field, value in update_data.items():
         setattr(db_article, field, value)

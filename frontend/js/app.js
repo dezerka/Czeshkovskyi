@@ -385,11 +385,12 @@ async function loadArticleDetail() {
  */
 function displayArticleDetail(article) {
     const title = article.name || article.title || 'Без назви';
-    const doctorName = article.doctor ? article.doctor.name : (article.author || 'Невідомий автор');
+    const doctor = article.doctor || null;
+    const doctorName = doctor ? doctor.name : (article.author || 'Невідомий автор');
+    const doctorDescription = doctor && doctor.desc ? doctor.desc : '';
     const bodyText = article.markdown_text || article.content || 'Текст відсутній';
 
     document.getElementById('article-title').textContent = title;
-    document.getElementById('article-author').textContent = `👨‍⚕️ ${doctorName}`;
     document.getElementById('article-date').textContent = `📅 ${formatDate(article.created_at)}`;
 
     const categorySpan = document.getElementById('article-category');
@@ -400,12 +401,194 @@ function displayArticleDetail(article) {
         categorySpan.style.display = 'none';
     }
 
-    const paragraphs = bodyText.split(/\n{2,}/).filter(Boolean);
-    document.getElementById('article-body').innerHTML = paragraphs.length > 0
-        ? paragraphs.map((paragraph) => `<p>${escapeHtml(paragraph.replace(/\n/g, '<br>'))}</p>`).join('')
-        : `<p>${escapeHtml(bodyText)}</p>`;
+    const updatedEl = document.getElementById('article-updated');
+    if (article.updated_at) {
+        updatedEl.textContent = `Оновлено: ${formatDate(article.updated_at)}`;
+        updatedEl.style.display = 'inline';
+    } else {
+        updatedEl.style.display = 'none';
+    }
 
+    const publishedEl = document.getElementById('article-published');
+    if (typeof article.is_published !== 'undefined') {
+        publishedEl.textContent = article.is_published === 1 ? 'Статус: Опубліковано' : 'Статус: Чернетка';
+        publishedEl.style.display = 'inline';
+    } else {
+        publishedEl.style.display = 'none';
+    }
+
+    const doctorCard = document.getElementById('doctor-card');
+    const doctorAvatar = document.getElementById('doctor-avatar');
+    const doctorNameElement = document.getElementById('article-doctor-name');
+    const doctorDescElement = document.getElementById('article-doctor-desc');
+
+    if (doctor) {
+        doctorNameElement.textContent = doctor.name;
+        doctorDescElement.textContent = doctor.desc || 'Лікар, який підготував цю статтю.';
+        doctorCard.style.display = 'flex';
+        doctorAvatar.className = 'doctor-avatar-wrap';
+        doctorAvatar.style.width = '80px';
+        doctorAvatar.style.height = '80px';
+
+        const photo = doctor.photo && String(doctor.photo).trim();
+        doctorAvatar.innerHTML = '';
+        if (photo) {
+            const normalizedPhoto = /^https?:\/\//i.test(photo) || photo.startsWith('data:') || photo.startsWith('/')
+                ? photo
+                : `assets/images/${photo}`;
+            const img = document.createElement('img');
+            img.src = normalizedPhoto;
+            img.alt = doctor.name;
+            img.style.width = '100%';
+            img.style.height = '100%';
+            img.style.objectFit = 'cover';
+            doctorAvatar.appendChild(img);
+        } else {
+            const initials = (doctor.name || 'Л').split(' ').map((part) => part[0]).join('').slice(0, 2).toUpperCase();
+            const placeholder = document.createElement('div');
+            placeholder.className = 'doctor-avatar-placeholder';
+            placeholder.textContent = initials;
+            doctorAvatar.appendChild(placeholder);
+        }
+    } else {
+        doctorCard.style.display = 'none';
+    }
+
+    document.getElementById('article-body').innerHTML = renderMarkdownToHtml(bodyText);
     document.title = `${title} - Article Hub`;
+}
+
+function renderMarkdownToHtml(markdown) {
+    const source = (markdown || '').trim();
+    if (!source) {
+        return '<p>Текст відсутній</p>';
+    }
+
+    const lines = source.replace(/\r\n/g, '\n').split('\n');
+    const html = [];
+    let paragraphLines = [];
+    let listItems = [];
+    let orderedList = false;
+    let codeLines = [];
+    let inCodeBlock = false;
+    let codeLanguage = '';
+
+    const flushParagraph = () => {
+        if (paragraphLines.length > 0) {
+            html.push(`<p>${paragraphLines.map((l) => renderInlineMarkdown(l)).join('<br>')}</p>`);
+            paragraphLines = [];
+        }
+    };
+
+    const flushList = () => {
+        if (listItems.length > 0) {
+            const tag = orderedList ? 'ol' : 'ul';
+            html.push(`<${tag}>${listItems.map((item) => `<li>${renderInlineMarkdown(item)}</li>`).join('')}</${tag}>`);
+            listItems = [];
+            orderedList = false;
+        }
+    };
+
+    const flushCodeBlock = () => {
+        if (codeLines.length > 0) {
+            const languageClass = codeLanguage ? ` class="language-${escapeHtml(codeLanguage)}"` : '';
+            html.push(`<pre><code${languageClass}>${escapeHtml(codeLines.join('\n'))}</code></pre>`);
+            codeLines = [];
+            codeLanguage = '';
+        }
+    };
+
+    lines.forEach((line) => {
+        if (/^```/.test(line)) {
+            flushParagraph();
+            flushList();
+            if (!inCodeBlock) {
+                inCodeBlock = true;
+                codeLanguage = line.replace(/^```/, '').trim();
+            } else {
+                flushCodeBlock();
+                inCodeBlock = false;
+            }
+            return;
+        }
+
+        if (inCodeBlock) {
+            codeLines.push(line);
+            return;
+        }
+
+        if (/^#{1,6}\s/.test(line)) {
+            flushParagraph();
+            flushList();
+            const level = line.match(/^#+/)[0].length;
+            const text = line.replace(/^#{1,6}\s/, '');
+            html.push(`<h${level}>${renderInlineMarkdown(text)}</h${level}>`);
+            return;
+        }
+
+        if (/^\s*[-*+]\s+/.test(line)) {
+            flushParagraph();
+            const item = line.replace(/^\s*[-*+]\s+/, '').trim();
+            if (listItems.length === 0) {
+                orderedList = false;
+            }
+            listItems.push(item);
+            return;
+        }
+
+        if (/^\s*\d+\.\s+/.test(line)) {
+            flushParagraph();
+            const item = line.replace(/^\s*\d+\.\s+/, '').trim();
+            if (listItems.length === 0) {
+                orderedList = true;
+            }
+            listItems.push(item);
+            return;
+        }
+
+        if (!line.trim()) {
+            flushParagraph();
+            flushList();
+            return;
+        }
+
+        paragraphLines.push(line.trim());
+    });
+
+    flushParagraph();
+    flushList();
+    if (inCodeBlock) {
+        flushCodeBlock();
+    }
+
+    return html.join('');
+}
+
+function renderInlineMarkdown(text) {
+    const source = text || '';
+    const segments = [];
+    let lastIndex = 0;
+    const codeRegex = /`([^`]+)`/g;
+
+    while (true) {
+        const match = codeRegex.exec(source);
+        if (!match) {
+            break;
+        }
+        segments.push(escapeHtml(source.slice(lastIndex, match.index)));
+        segments.push(`<code>${escapeHtml(match[1])}</code>`);
+        lastIndex = match.index + match[0].length;
+    }
+
+    segments.push(escapeHtml(source.slice(lastIndex)));
+
+    let rendered = segments.join('');
+    rendered = rendered.replace(/\[([^\]]+)\]\(([^)]+)\)/g, (_match, label, href) => {
+        return `<a href="${escapeHtml(href)}" target="_blank" rel="noopener noreferrer">${escapeHtml(label)}</a>`;
+    });
+    rendered = rendered.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+    rendered = rendered.replace(/\*([^*]+)\*/g, '<em>$1</em>');
+    return rendered;
 }
 
 /**

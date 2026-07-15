@@ -444,6 +444,12 @@ textarea {
     margin-bottom: 3rem;
 }
 
+.article-header {
+    padding-bottom: 1.5rem;
+    border-bottom: 2px solid rgba(0,0,0,0.06);
+    margin-bottom: 1.5rem;
+}
+
 .back-link {
     color: var(--primary-color);
     text-decoration: none;
@@ -476,11 +482,97 @@ textarea {
     gap: 0.5rem;
 }
 
+/* Header layout: left (meta + description) and right (doctor card) */
+.article-header {
+    display: flex;
+    justify-content: space-between;
+    gap: 1.5rem;
+    align-items: flex-start;
+}
+
+.header-left {
+    flex: 1 1 60%;
+}
+
+.header-right {
+    flex: 0 0 220px;
+}
+
+.doctor-card {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.75rem 0.9rem;
+    margin-bottom: 1rem;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    background: #fafafa;
+    box-shadow: var(--shadow);
+    max-width: 220px;
+}
+
+.doctor-avatar-wrap {
+    width: 32px;
+    height: 32px;
+    min-width: 32px;
+    min-height: 32px;
+    border-radius: 50%;
+    overflow: hidden;
+    flex-shrink: 0;
+    background: var(--primary-color);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.doctor-avatar-wrap img {
+    width: 100%;
+    height: 100%;
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: cover;
+}
+
+.doctor-avatar-placeholder {
+    color: #fff;
+    font-size: 1rem;
+    font-weight: 700;
+}
+
+.doctor-card-content h3 {
+    margin: 0 0 0.35rem;
+    font-size: 1rem;
+    color: var(--text-color);
+}
+
+.doctor-card-content p {
+    margin: 0;
+    color: var(--text-light);
+    font-size: 0.9rem;
+}
+
+/* Divider separating doctor info / header from the article text */
+.article-body-divider {
+    border: none;
+    border-top: 1px solid var(--border-color);
+    margin: 2rem 0 1.5rem;
+}
+
+/* Divider above the doctor card */
+.doctor-card-divider {
+    border: none;
+    border-top: 1px solid var(--border-color);
+    margin: 0 0 1rem;
+}
+
 .article-body {
     font-size: 1.1rem;
     line-height: 1.8;
     color: var(--text-color);
+    margin-top: 0;
     margin-bottom: 3rem;
+    padding-top: 0;
+    border-top: none;
 }
 
 .article-body p {

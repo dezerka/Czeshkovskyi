@@ -40,14 +40,33 @@
         <div class="container">
             <!-- Article Header -->
             <header class="article-header">
-                <a href="articles.html" class="back-link">← Повернутися до статей</a>
-                <h1 id="article-title"></h1>
-                <div class="article-meta">
-                    <span class="author" id="article-author"></span>
-                    <span class="date" id="article-date"></span>
-                    <span class="category" id="article-category"></span>
+                <div class="header-left">
+                    <a href="articles.html" class="back-link">← Повернутися до статей</a>
+                    <h1 id="article-title"></h1>
+                    <div class="article-meta">
+                        <span class="date" id="article-date"></span>
+                        <span class="category" id="article-category"></span>
+                        <span class="updated" id="article-updated" style="display:none"></span>
+                        <span class="published" id="article-published" style="display:none"></span>
+                    </div>
+                    <p id="article-desc" class="article-description" style="display:none; margin-top:0.75rem; color:var(--text-light);"></p>
+                </div>
+
+                <div class="header-right">
+                    <hr class="doctor-card-divider">
+                    <div id="doctor-card" class="doctor-card" style="display:none;">
+                        <div id="doctor-avatar" class="doctor-avatar-wrap"></div>
+                        <div class="doctor-card-content">
+                            <h3>Лікар</h3>
+                            <p id="article-doctor-name"></p>
+                            <p id="article-doctor-desc"></p>
+                        </div>
+                    </div>
                 </div>
             </header>
+
+            <!-- Section divider -->
+            <hr class="article-body-divider">
 
             <!-- Article Body -->
             <div class="article-body" id="article-body">
